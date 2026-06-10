@@ -1,133 +1,87 @@
 import React, { useState } from 'react';
-import axios from 'axios';
 
 export default function Login() {
-    const [email, setEmail] = useState('');
+    // Ini namanya 'state' untuk menyimpan apa yang diketik user
+    const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
-    const [error, setError] = useState('');
-    const [loading, setLoading] = useState(false);
 
-    const handleLogin = async (e) => {
+    const handleSubmit = (e) => {
         e.preventDefault();
-        setLoading(true);
-        setError('');
-        try {
-            const res = await axios.post('/api/login', { email, password });
-            localStorage.setItem('token', res.data.data.token);
-            localStorage.setItem('user', JSON.stringify(res.data.data.user));
-            window.location.href = '/dashboard';
-        } catch (err) {
-            setError(err.response?.data?.message || 'Login gagal. Coba lagi.');
-        } finally {
-            setLoading(false);
-        }
+        // Nanti di sini kita taruh logika untuk mengirim data ke Laravel
+        console.log('Mencoba login dengan:', username, password);
     };
 
     return (
-        <div style={{
-            minHeight: '100vh',
-            background: 'linear-gradient(135deg, #1e3a5f 0%, #2d6a9f 100%)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontFamily: 'Inter, sans-serif'
-        }}>
-            <div style={{
-                background: 'white',
-                borderRadius: '16px',
-                padding: '40px',
-                width: '100%',
-                maxWidth: '400px',
-                boxShadow: '0 20px 60px rgba(0,0,0,0.3)'
-            }}>
-                {/* Logo */}
-                <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-                    <div style={{
-                        width: '56px', height: '56px',
-                        background: 'linear-gradient(135deg, #1e3a5f, #2d6a9f)',
-                        borderRadius: '14px',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        marginBottom: '12px'
-                    }}>
-                        <span style={{ color: 'white', fontSize: '24px' }}>☕</span>
+        <div className="min-h-screen flex items-center justify-center bg-[#1e1b29] p-4">
+            {/* Kartu Login */}
+            <div className="bg-[#2d263f] p-8 rounded-2xl shadow-xl w-full max-w-md border border-[#3d3556]">
+                
+                {/* Logo & Judul */}
+                <div className="text-center mb-8">
+                    <div className="text-amber-400 text-4xl mb-2">
+                        <i className="fa-solid fa-mug-hot"></i>
                     </div>
-                    <h1 style={{ margin: 0, fontSize: '22px', fontWeight: '700', color: '#1e3a5f' }}>
-                        Semoet Cafe
-                    </h1>
-                    <p style={{ margin: '4px 0 0', color: '#888', fontSize: '14px' }}>
-                        Sistem Point of Sale
-                    </p>
+                    <h2 className="text-2xl font-bold text-white tracking-wide">Semoet Cafe</h2>
+                    <p className="text-gray-400 text-sm mt-1">Silakan masuk ke akun Anda</p>
                 </div>
 
-                {/* Error */}
-                {error && (
-                    <div style={{
-                        background: '#fef2f2', border: '1px solid #fca5a5',
-                        borderRadius: '8px', padding: '12px',
-                        color: '#dc2626', fontSize: '14px', marginBottom: '16px'
-                    }}>
-                        {error}
+                {/* Form Input */}
+                <form onSubmit={handleSubmit} className="space-y-5">
+                    <div>
+                        <label className="block text-gray-300 text-sm font-medium mb-2">Username</label>
+                        <div className="relative">
+                            <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                                <i className="fa-solid fa-user"></i>
+                            </span>
+                            <input 
+                                type="text" 
+                                value={username}
+                                onChange={(e) => setUsername(e.target.value)}
+                                className="w-full bg-[#1e1b29] text-white pl-10 pr-4 py-3 rounded-xl border border-[#4a3f6b] focus:outline-none focus:border-indigo-500 transition"
+                                placeholder="Masukkan username"
+                                required
+                            />
+                        </div>
                     </div>
-                )}
 
-                {/* Form */}
-                <form onSubmit={handleLogin}>
-                    <div style={{ marginBottom: '16px' }}>
-                        <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#374151', marginBottom: '6px' }}>
-                            Email
-                        </label>
-                        <input
-                            type="email"
-                            value={email}
-                            onChange={e => setEmail(e.target.value)}
-                            placeholder="admin@semoet.com"
-                            required
-                            style={{
-                                width: '100%', padding: '10px 14px',
-                                border: '1px solid #d1d5db', borderRadius: '8px',
-                                fontSize: '14px', outline: 'none',
-                                boxSizing: 'border-box'
-                            }}
-                        />
+                    <div>
+                        <label className="block text-gray-300 text-sm font-medium mb-2">Password</label>
+                        <div className="relative">
+                            <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                                <i className="fa-solid fa-lock"></i>
+                            </span>
+                            <input 
+                                type="password" 
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                className="w-full bg-[#1e1b29] text-white pl-10 pr-4 py-3 rounded-xl border border-[#4a3f6b] focus:outline-none focus:border-indigo-500 transition"
+                                placeholder="Masukkan password"
+                                required
+                            />
+                        </div>
                     </div>
-                    <div style={{ marginBottom: '24px' }}>
-                        <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#374151', marginBottom: '6px' }}>
-                            Password
-                        </label>
-                        <input
-                            type="password"
-                            value={password}
-                            onChange={e => setPassword(e.target.value)}
-                            placeholder="••••••••"
-                            required
-                            style={{
-                                width: '100%', padding: '10px 14px',
-                                border: '1px solid #d1d5db', borderRadius: '8px',
-                                fontSize: '14px', outline: 'none',
-                                boxSizing: 'border-box'
-                            }}
-                        />
+
+                    {/* Lupa Kata Sandi */}
+                    <div className="text-right">
+                        <a href="#" className="text-xs text-amber-400 hover:underline">Lupa Kata Sandi?</a>
                     </div>
-                    <button
-                        type="submit"
-                        disabled={loading}
-                        style={{
-                            width: '100%', padding: '12px',
-                            background: loading ? '#93c5fd' : 'linear-gradient(135deg, #1e3a5f, #2d6a9f)',
-                            color: 'white', border: 'none',
-                            borderRadius: '8px', fontSize: '15px',
-                            fontWeight: '600', cursor: loading ? 'not-allowed' : 'pointer'
-                        }}
+
+                    {/* Tombol Masuk */}
+                    <button 
+                        type="submit" 
+                        className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl shadow-lg shadow-indigo-600/30 transition duration-200 mt-2"
                     >
-                        {loading ? 'Masuk...' : 'Masuk'}
+                        Masuk
+                    </button>
+
+                    {/* Tombol Buat Akun */}
+                    <button 
+                        type="button" 
+                        className="w-full bg-transparent border border-amber-500 hover:bg-amber-500/10 text-amber-400 font-semibold py-3 rounded-xl transition duration-200"
+                    >
+                        Buat Akun
                     </button>
                 </form>
-
-                <p style={{ textAlign: 'center', color: '#888', fontSize: '12px', marginTop: '24px' }}>
-                    © 2026 Semoet Cafe — Sistem POS
-                </p>
             </div>
         </div>
     );

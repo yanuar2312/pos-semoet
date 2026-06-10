@@ -1,8 +1,8 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import Login from './pages/Login';
-import Dashboard from "./pages/Dashboard"; // sesuaikan dengan nama file aslinya
+import login from './pages/Login';
+import dashboard from "./pages/Dashboard"; // sesuaikan dengan nama file aslinya
 
 const PrivateRoute = ({ children }) => {
     const token = localStorage.getItem('token');
@@ -13,7 +13,7 @@ function App() {
     return (
         <BrowserRouter>
             <Routes>
-                <Route path="/login" element={<Login />} />
+                <Route path="/login" element={<login />} />
                 <Route path="/dashboard" element={
                     <PrivateRoute>
                         <Dashboard />
